@@ -30,7 +30,10 @@ class General(AerosmartComponent):
 
     # Revisionstüre
     revisionstuer = uint32(
-        226, source_key="aerosmartm_revisionstuer", description="Revisionstüre"
+        226,
+        value_kind="boolean",
+        source_key="aerosmartm_revisionstuer",
+        description="Revisionstüre",
     )
 
     # Uhrzeit

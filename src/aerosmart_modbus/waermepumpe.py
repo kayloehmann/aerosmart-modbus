@@ -70,7 +70,10 @@ class HeatPump(AerosmartComponent):
 
     # Hochdruck Wärmepumpe
     wp_hochdruck = uint32(
-        222, source_key="aerosmartm_wp_hochdruck", description="Hochdruck Wärmepumpe"
+        222,
+        value_kind="boolean",
+        source_key="aerosmartm_wp_hochdruck",
+        description="Hochdruck Wärmepumpe",
     )
 
     # Kontakt (EVU)
@@ -86,6 +89,7 @@ class HeatPump(AerosmartComponent):
         224,
         source_key="aerosmartm_wp_niederdruck",
         description="Niederdruck Wärmepumpe",
+        value_kind="boolean",
     )
 
     # Relaiskontakt: EXT (WP)

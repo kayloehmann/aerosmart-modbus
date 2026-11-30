@@ -10,7 +10,10 @@ class CarbonDioxide(AerosmartComponent):
 
     # CO2-Messung
     co2_measurement = uint32(
-        1048, source_key="aerosmartm_co2_measurement", description="CO2-Messung"
+        1048,
+        value_kind="boolean",
+        source_key="aerosmartm_co2_measurement",
+        description="CO2-Messung",
     )
 
     # CO2-Sensor vorhanden?
