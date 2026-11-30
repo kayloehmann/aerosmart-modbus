@@ -168,6 +168,16 @@ def test_writable_setpoint_round_trips():
         ("ventilation", "betriebsart", 4, VentilationMode.AUTOMATIC),
         ("room_temperature", "temp_raumluft_soll", 21.5, 21.5),
         ("hot_water_heat_pump", "wp_brauchwasser_soll_temp", 50.0, 50.0),
+        ("boost_functions_ventilation", "function_heizung_plus", True, 1),
+        ("boost_functions_heat_pump", "function_bad_plus", False, 0),
+        ("boost_functions_ventilation", "zeitspanne_function_heizung_plus", 45, 45),
+        ("boost_functions_ventilation", "zeitspanne_function_party", 90, 90),
+        (
+            "boost_functions_ventilation",
+            "sollwert_erhoehung_function_heizung_plus",
+            1.2,
+            1.2,
+        ),
     ),
 )
 def test_verified_controls_write_and_read_back(component, field, value, expected):
@@ -232,7 +242,7 @@ async def test_poll_and_verified_write_are_serialized(monkeypatch):
     assert device.room_temperature.temp_raumluft_soll == 22.0
 
 
-def test_only_primary_controls_are_verified_writable():
+def test_only_documented_controls_are_verified_writable():
     conn = MockModbusConnection()
     device = AerosmartDevice(conn.for_unit(1), conn.for_unit(2))
 
@@ -247,6 +257,11 @@ def test_only_primary_controls_are_verified_writable():
         ("ventilation", "betriebsart"),
         ("room_temperature", "temp_raumluft_soll"),
         ("hot_water_heat_pump", "wp_brauchwasser_soll_temp"),
+        ("boost_functions_ventilation", "function_heizung_plus"),
+        ("boost_functions_ventilation", "zeitspanne_function_heizung_plus"),
+        ("boost_functions_ventilation", "sollwert_erhoehung_function_heizung_plus"),
+        ("boost_functions_ventilation", "zeitspanne_function_party"),
+        ("boost_functions_heat_pump", "function_bad_plus"),
     }
 
 
@@ -258,11 +273,11 @@ def test_unverified_writable_register_is_rejected():
     with pytest.raises(UnverifiedWriteError):
         asyncio.run(
             device.async_write_verified(
-                "boost_functions_ventilation", "function_heizung_plus", 1
+                "ventilation", "soll_volumenstrom_luefterstufe2", 140
             )
         )
 
-    assert 5492 not in unit_v.holding
+    assert 5060 not in unit_v.holding
 
 
 @pytest.mark.parametrize(
@@ -273,6 +288,14 @@ def test_unverified_writable_register_is_rejected():
         ("room_temperature", "temp_raumluft_soll", 26.1),
         ("hot_water_heat_pump", "wp_brauchwasser_soll_temp", 19.9),
         ("hot_water_heat_pump", "wp_brauchwasser_soll_temp", 55.1),
+        ("boost_functions_ventilation", "function_heizung_plus", 2),
+        ("boost_functions_ventilation", "zeitspanne_function_heizung_plus", 29),
+        ("boost_functions_ventilation", "zeitspanne_function_party", 241),
+        (
+            "boost_functions_ventilation",
+            "sollwert_erhoehung_function_heizung_plus",
+            0.2,
+        ),
     ),
 )
 def test_verified_controls_reject_out_of_range_values(component, field, value):
