@@ -26,9 +26,9 @@ auf.
 
 ## Melden
 
-Öffentliches Solo-Repo ohne Team — Issue hier öffnen. GitHub Private
-Vulnerability Reporting ist aktiv, falls eine nicht-öffentliche Meldung
-gewünscht ist.
+Öffentliches Solo-Repo ohne Team — Issue hier öffnen. Sicherheitsrelevante
+Details nicht in ein öffentliches Ticket schreiben, sondern zunächst über das
+Gitea-Profil Kontakt aufnehmen.
 
 ## Reaktionszusage
 
@@ -39,7 +39,7 @@ nachgezogen (kein automatischer Sync).
 
 ## Automatisierte Härtung
 
-Wöchentlicher `GitHub Security Sweep`: Vulnerability Alerts, Dependabot
-Security Updates, Secret Scanning + Push Protection, Branch Protection auf
-`main` (block force-push/deletion) und Private Vulnerability Reporting sind
-aktiv (öffentliches Repo, alle vier Punkte verfügbar).
+Renovate hält Abhängigkeiten aktuell. Gitea Actions prüft bei jedem Pull
+Request und Push die vollständige Git-Historie mit Gitleaks sowie Formatierung,
+Lint und Tests. Branch Protection auf `main` blockiert Force-Pushes und
+verlangt das erfolgreiche CI-Gate.
