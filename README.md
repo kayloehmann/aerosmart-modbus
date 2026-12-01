@@ -136,11 +136,13 @@ releases from 4.12 up to, but excluding, 5.
 
 ## Releases
 
-Gitea is the authoritative forge. Create the version tag without a `v` prefix
-(for example `0.3.9`) and publish the matching Gitea release. The release event
-runs the complete test suite, builds the wheel and source distribution, and
-publishes both to PyPI with the repository-scoped Actions secret.
+Gitea is the authoritative forge and runs the development CI. Create the
+version tag there without a `v` prefix (for example `0.3.10`). Once the tag
+and its commit are on the public GitHub mirror, publish the matching GitHub
+release. GitHub Actions tests the tagged source and builds the wheel and
+source distribution. PyPI Trusted Publishing uploads both distributions
+with attestations through the `pypi` environment.
 
-The `Publish to PyPI` workflow can also be started manually with an existing
-tag. A manual run builds and validates the distributions but never uploads
-them; only a published Gitea release may publish to PyPI.
+Pushes that change the release workflow or packaging configuration and
+manual runs of `Publish to PyPI` validate the build. Publishing requires a
+published stable GitHub release.

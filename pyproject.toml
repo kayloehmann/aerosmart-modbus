@@ -15,7 +15,9 @@ dependencies = ["modbus-connection>=4.12,<5"]
 cli = ["modbus-connection[pymodbus]>=4.12,<5"]
 
 [project.urls]
-Homepage = "https://gitea.loehmann.synology.me/kay/aerosmart-modbus"
+Homepage = "https://github.com/kayloehmann/aerosmart-modbus"
+Repository = "https://github.com/kayloehmann/aerosmart-modbus"
+Changelog = "https://github.com/kayloehmann/aerosmart-modbus/releases"
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8"]
