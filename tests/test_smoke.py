@@ -1,6 +1,7 @@
 """Smoke test: AerosmartDevice reads both units against the in-memory mock."""
 
 import asyncio
+from datetime import datetime
 
 import pytest
 from modbus_connection import ModbusTimeoutError
@@ -45,6 +46,30 @@ def test_device_updates_both_units():
     assert device.heat_pump.wp_verdamperregister == -10.07
     assert device.heat_pump.wp_status is HeatPumpStatus.OFF
     assert device.hot_water_heat_pump.warmwasser_speicher_oben == 45.0
+
+
+@pytest.mark.parametrize(
+    ("raw_date", "raw_time", "expected"),
+    [
+        (5_012_026, 10_509, datetime(2026, 1, 5, 1, 5, 9)),
+        (5_012_026, 0, datetime(2026, 1, 5)),
+        (31_022_026, 10_509, None),
+        (5_012_026, 240_000, None),
+    ],
+    ids=["leading-zero", "midnight", "invalid-date", "invalid-time"],
+)
+def test_controller_clock(raw_date: int, raw_time: int, expected: datetime | None):
+    """Decode the controller's packed clock without guessing its time zone."""
+    conn = MockModbusConnection()
+    unit = conn.for_unit(1)
+    device = AerosmartDevice(unit, conn.for_unit(2))
+    assert device.general.clock is None
+
+    unit.holding[5210] = list(divmod(raw_date, 1 << 16))
+    unit.holding[5212] = list(divmod(raw_time, 1 << 16))
+    asyncio.run(device.general.async_update())
+
+    assert device.general.clock == expected
 
 
 def test_heat_pump_runtime_counters_are_reported_in_hours():
