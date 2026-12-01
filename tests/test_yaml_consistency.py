@@ -24,9 +24,9 @@ FIELD_RE = re.compile(r"^(name|slave|address|input_type|data_type|scale):\s*(.*?
 VERIFIED_SCALE_OVERRIDES = {
     "aerosmartm_drehzahl_zuluftventilator": 0.01,
     "aerosmartm_drehzahl_abluftventilator": 0.01,
-    "aerosmartm_zeitspanne_function_heizung_plus": 0.0166666667,
+    "aerosmartm_zeitspanne_function_heizung_plus": 1 / 60,
     "aerosmartm_sollwert_erhoehung_function_heizung_plus": 0.001,
-    "aerosmartm_zeitspanne_function_party": 0.0166666667,
+    "aerosmartm_zeitspanne_function_party": 1 / 60,
     "aerosmartm_wp_verdamperregister": 0.01,
     "aerosmartm_wp_betriebsstunden_kompressormotor": 1 / 60,
     "aerosmartm_wp_betriebsstunden_magnetventil_fluessiggas": 1 / 60,

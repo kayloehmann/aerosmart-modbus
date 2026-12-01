@@ -186,6 +186,11 @@ class AerosmartDevice(Device):
                     f"{component_name}.{field} must be one of: {valid}"
                 ) from err
 
+        if metadata.boolean is not None:
+            if not isinstance(value, bool):
+                raise ValueError(f"{component_name}.{field} requires a boolean")
+            return int(value)
+
         number_metadata = metadata.number
         if (
             number_metadata is None
