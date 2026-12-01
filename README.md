@@ -133,3 +133,14 @@ needed) plus a YAML consistency check (`tests/test_yaml_consistency.py`)
 against the original source fragments under `tests/fixtures/aerosmartm/`.
 Tested against `modbus-connection` 4.12.x. Project metadata accepts compatible
 releases from 4.12 up to, but excluding, 5.
+
+## Releases
+
+Gitea is the authoritative forge. Create the version tag without a `v` prefix
+(for example `0.3.9`) and publish the matching Gitea release. The release event
+runs the complete test suite, builds the wheel and source distribution, and
+publishes both to PyPI with the repository-scoped Actions secret.
+
+The `Publish to PyPI` workflow can also be started manually with an existing
+tag. A manual run builds and validates the distributions but never uploads
+them; only a published Gitea release may publish to PyPI.
