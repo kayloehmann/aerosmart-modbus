@@ -49,6 +49,8 @@ class Fans(AerosmartComponent):
     # Drehzahl Abluftventilator
     drehzahl_abluftventilator = uint32(
         1094,
+        scale=0.01,
+        unit="%",
         source_key="aerosmartm_drehzahl_abluftventilator",
         description="Drehzahl Abluftventilator",
     )
@@ -56,6 +58,8 @@ class Fans(AerosmartComponent):
     # Drehzahl Zuluftventilator
     drehzahl_zuluftventilator = uint32(
         1092,
+        scale=0.01,
+        unit="%",
         source_key="aerosmartm_drehzahl_zuluftventilator",
         description="Drehzahl Zuluftventilator",
     )

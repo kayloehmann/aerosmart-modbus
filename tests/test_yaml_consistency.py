@@ -22,6 +22,8 @@ FIELD_RE = re.compile(r"^(name|slave|address|input_type|data_type|scale):\s*(.*?
 # incorrect scale. Page 60 lists a divisor of 60 for registers 910 and 916–922
 # (916, 918, 920, 922).
 VERIFIED_SCALE_OVERRIDES = {
+    "aerosmartm_drehzahl_zuluftventilator": 0.01,
+    "aerosmartm_drehzahl_abluftventilator": 0.01,
     "aerosmartm_zeitspanne_function_heizung_plus": 0.0166666667,
     "aerosmartm_sollwert_erhoehung_function_heizung_plus": 0.001,
     "aerosmartm_zeitspanne_function_party": 0.0166666667,
